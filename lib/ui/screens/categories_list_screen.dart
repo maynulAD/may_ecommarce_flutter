@@ -1,0 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../data/controllers/shop_controller.dart';
+import '../utils/color_palette.dart';
+import 'product_list_screen.dart';
+class CategoriesListScreen extends StatelessWidget{const CategoriesListScreen({super.key});@override Widget build(BuildContext context){final c=Get.find<ShopController>();return Scaffold(appBar:AppBar(title:const Text('Categories',style:TextStyle(fontWeight:FontWeight.bold))),body:Obx(()=>GridView.builder(padding:const EdgeInsets.all(16),itemCount:c.categories.length,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,crossAxisSpacing:12,mainAxisSpacing:12,childAspectRatio:.95),itemBuilder:(context,i){final x=c.categories[i];return InkWell(onTap:()=>Get.to(()=>ProductListScreen(title:x.title,categoryId:x.id)),child:Container(decoration:BoxDecoration(color:AppColors.pale,borderRadius:BorderRadius.circular(12)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[const Icon(Icons.category_outlined,color:AppColors.teal,size:34),const SizedBox(height:8),Text(x.title,textAlign:TextAlign.center,style:const TextStyle(color:AppColors.teal,fontWeight:FontWeight.w600))])));}));}}
